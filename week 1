@@ -1,1 +1,61 @@
+day 1
+task 1
+$ pwd
+/c/Users/hiya/Downloads/project-bolt-sb1-egwa2fvs/project/INTERNSHIP 1/WEEK 1/New folder
+
+$ ls
+'DAY 2'  day2-practice/
+
+$ ls -l
+total 0
+-rw-r--r-- 1 shiya 197121 0 Dec 11 15:56 'DAY 2'
+drwxr-xr-x 1 shiya 197121 0 Dec 12 15:53 day2-practice/
+
+$ mkdir day2-practice
+mkdir: cannot create directory 'day2-practice': File exists
+
+$ mkdir D2-practise
+
+$ cd day2-practice
+
+$ pwd
+/c/Users/hiya/Downloads/project-bolt-sb1-egwa2fvs/project/INTERNSHIP 1/WEEK 1/New folder/day2-practice
+
+$ touch notes.txt
+
+$ echo "I am learning Linux commands" > notes.txt
+
+$ echo "I am learning Linux commands" > notes.txt
+
+$ cat notes.txt
+I am learning Linux commands
+
+$ grep "Python" notes.txt
+
+$ grep "Linux" notes.txt
+I am learning Linux commands
+
+$ ^C
+
+
+task 3
+
+def rolling_sum(arr):
+    result = []
+
+    for i in range(len(arr)):
+        total = sum(arr[max(0, i-3):i+1])
+        result.append(total)
+
+    return result
+
+
+arr = [1, 2, 3, 4, 5]
+
+print(rolling_sum(arr))
+
+
+
+task 2
+
 
