@@ -55,7 +55,425 @@ arr = [1, 2, 3, 4, 5]
 print(rolling_sum(arr))
 
 
+day 4
 
-task 2
+# Day 4 / 54 – Reading Unfamiliar Code
+
+**Project:** Python To-Do List Application  
+**Repository:** https://github.com/Raven-21/todo-list
+
+Today, I explored an open-source Python To-Do List application to understand how an unfamiliar codebase is structured and how different files communicate with each other. The application allows users to add, view, update, delete, and mark tasks as completed.
+
+### 1. Project Structure
+
+The project is divided into different Python modules, each having a specific responsibility:
+
+- `main.py` – Entry point that controls the application.
+- `ui.py` – Handles user input and displays output.
+- `task.py` – Defines the Task class and task-related data.
+- `task_manager.py` – Manages task operations.
+- `storage.py` – Handles saving and loading task information.
+
+### 2. Tracing a Feature – Add Task
+
+I focused on understanding the Add Task feature.
+
+The general execution flow is:
+
+`main.py → ui.py → task_manager.py → task.py → storage.py`
+
+When a user selects the Add Task option, the application collects the task details, passes them to the task management logic, creates a task object, and saves the updated information.
+
+### 3. Simplified Code Example
+
+**task.py – Creating a Task**
+
+```python
+class Task:
+    def __init__(self, title):
+        self.title = title
+        self.completed = False
+```
+
+This class represents an individual task. It stores the task title and initializes its completion status as False.
+
+**task_manager.py – Adding a Task**
+
+```python
+from task import Task
+
+class TaskManager:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, title):
+        task = Task(title)
+        self.tasks.append(task)
+        return task
+```
+
+The TaskManager maintains a list of tasks. Its `add_task()` method creates a Task object and appends it to the list.
+
+**main.py – Taking User Input**
+
+```python
+from task_manager import TaskManager
+
+manager = TaskManager()
+
+title = input("Enter task: ")
+
+manager.add_task(title)
+
+print("Task added successfully!")
+```
+
+The main file takes input from the user and calls the `add_task()` method to create a task.
+
+*Note: These are simplified illustrative code examples to understand the concepts, not copied source files from the repository.*
+
+### 4. My 10 Learning Notes
+
+1. The project is a command-line To-Do List application developed using Python.
+2. It allows users to manage tasks through different operations.
+3. `main.py` acts as the entry point of the application.
+4. `ui.py` is responsible for handling user interaction.
+5. `task.py` defines the structure of an individual task using a class.
+6. `task_manager.py` handles task creation and management.
+7. `storage.py` is responsible for storing and retrieving task information.
+8. The project separates different responsibilities into individual modules, making the code easier to maintain.
+9. I understood how Python classes, objects, functions, and modules work together.
+10. Initially, I found it confusing to understand how functions in different files communicate with each other, but tracing the Add Task feature helped me understand the overall execution flow.
+
+### 5. Learning Resources
+
+- roadmap.sh: https://roadmap.sh/
+- Julia Evans' Wizard Zines: https://wizardzines.com/
+
+**Key Takeaway:**
+
+I learned that reading unfamiliar code requires understanding the project structure, identifying the entry point, following function calls, and tracing how data moves between different modules. I also understood the importance of separating responsibilities across files in a software project
+-------------------------------------------------------------------------------------------------------------------------------------------
+Day 5
 
 
+# DAY 5 - PYTHON PROGRAMMING BASICS
+# Topics: Functions, Loops, Lists and Dictionaries
+
+
+# 1. FUNCTIONS - Simple Calculator
+
+def calculator(a, b, operator):
+    if operator == "+":
+        return a + b
+    elif operator == "-":
+        return a - b
+    elif operator == "*":
+        return a * b
+    elif operator == "/":
+        if b == 0:
+            return "Cannot divide by zero"
+        return a / b
+    else:
+        return "Invalid operator"
+
+
+print("1. SIMPLE CALCULATOR")
+
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+operator = input("Enter operator (+, -, *, /): ")
+
+result = calculator(num1, num2, operator)
+print("Result:", result)
+
+
+# 2. LOOPS - Multiplication Table
+
+print("\n2. MULTIPLICATION TABLE")
+
+number = int(input("Enter a number: "))
+
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)
+
+
+# 3. LISTS - Largest and Second Largest
+
+print("\n3. FIND LARGEST AND SECOND LARGEST")
+
+numbers = [10, 25, 8, 40, 15]
+
+unique_numbers = list(set(numbers))
+unique_numbers.sort(reverse=True)
+
+if len(unique_numbers) >= 2:
+    print("Largest:", unique_numbers[0])
+    print("Second Largest:", unique_numbers[1])
+else:
+    print("Not enough distinct numbers")
+
+
+# 4. DICTIONARIES - Student Marks Management
+
+print("\n4. STUDENT MARKS MANAGEMENT")
+
+students = {
+    "Alex": 85,
+    "John": 92,
+    "Sara": 78,
+    "David": 95,
+    "Emma": 88
+}
+
+for name, marks in students.items():
+    print(name, ":", marks)
+
+topper = max(students, key=students.get)
+average = sum(students.values()) / len(students)
+
+print("Topper:", topper)
+print("Highest Marks:", students[topper])
+print("Average Marks:", average)
+
+
+# EXTRA - Understanding range()
+
+print("\n5. RANGE EXAMPLES")
+
+# Example 1: Start=1, Stop=11, Step=1
+for i in range(1, 11):
+    print(i, end=" ")
+
+print()
+
+# Example 2: Start=2, Stop=11, Step=2
+for i in range(2, 11, 2):
+    print(i, end=" ")
+
+print()
+
+# Example 3: Start=10, Stop=0, Step=-1
+for i in range(10, 0, -1):
+    print(i, end=" ")
+
+print()
+
+
+------------------------------------------------------------------------------------
+
+day 7
+
+
+# ==========================================
+# DAY 7 / 54 - DATA STRUCTURES
+# Week 2: Problem Decomposition and Testing
+# ==========================================
+
+
+# ------------------------------------------
+# PART 1: COMPARE FOUR DATA STRUCTURES
+# ------------------------------------------
+
+print("\n===== PART 1: DATA STRUCTURES =====")
+
+# 1. LIST
+# Ordered, changeable, allows duplicate values.
+
+fruits = ["apple", "banana", "apple"]
+fruits.append("orange")
+
+print("\nLIST:", fruits)
+print("First fruit:", fruits[0])
+
+# 2. DICTIONARY
+# Stores data as key-value pairs.
+# Keys must be unique.
+
+student = {
+    "name": "Gowshiya",
+    "age": 18,
+    "department": "CSE"
+}
+
+print("\nDICTIONARY:", student)
+print("Student name:", student["name"])
+
+# 3. SET
+# Stores unique values.
+# Does not maintain a guaranteed order.
+
+numbers = {10, 20, 30, 20, 10}
+numbers.add(40)
+
+print("\nSET:", numbers)
+print("Unique numbers:", len(numbers))
+
+# 4. TUPLE
+# Ordered, cannot be changed after creation.
+
+coordinates = (10, 20)
+
+print("\nTUPLE:", coordinates)
+print("X coordinate:", coordinates[0])
+
+
+# ------------------------------------------
+# PART 2: CHOOSE THE RIGHT DATA STRUCTURE
+# ------------------------------------------
+
+print("\n===== PART 2: THREE SMALL PROBLEMS =====")
+
+
+# PROBLEM 1:
+# Store the marks of students in order.
+
+marks = [85, 90, 78, 92, 88]
+
+print("\nProblem 1: Student Marks")
+print("Marks:", marks)
+print("First student's mark:", marks[0])
+
+# Choice: LIST
+# Reason: We need an ordered collection.
+#
+# Time cost:
+# Access by index is very fast (O(1)).
+# Searching for a particular mark may take longer (O(n)).
+
+
+# PROBLEM 2:
+# Store student names and their marks.
+
+student_marks = {
+    "Arun": 85,
+    "Priya": 90,
+    "Kavin": 78
+}
+
+print("\nProblem 2: Student Records")
+print("Priya's mark:", student_marks["Priya"])
+
+# Choice: DICTIONARY
+# Reason: We can retrieve a mark using a student's name.
+#
+# Time cost:
+# Looking up a student by key is usually very fast (O(1)).
+# Checking every student one by one takes O(n).
+
+
+# PROBLEM 3:
+# Store unique email addresses.
+
+emails = {
+    "a@gmail.com",
+    "b@gmail.com",
+    "a@gmail.com",
+    "c@gmail.com"
+}
+
+print("\nProblem 3: Unique Emails")
+print("Emails:", emails)
+print("Number of unique emails:", len(emails))
+
+# Choice: SET
+# Reason: Duplicate email addresses are automatically removed.
+#
+# Time cost:
+# Checking membership is usually O(1).
+# Processing all emails takes O(n).
+
+
+# EXTRA EXAMPLE: TUPLE
+# Store a fixed date (day, month, year).
+
+date = (12, 12, 2026)
+
+print("\nFixed Date:", date)
+
+# Choice: TUPLE
+# Reason: The date components are stored in a fixed ordered group.
+#
+# Time cost:
+# Accessing an item by index takes O(1).
+
+
+# ------------------------------------------
+# PART 3: FIVE REASONING DRILLS
+# What does this return, and why?
+# ------------------------------------------
+
+print("\n===== PART 3: REASONING DRILLS =====")
+
+
+# DRILL 1
+
+a = [1, 2, 3]
+a.append(4)
+
+print("\nDrill 1:", a)
+
+# Answer: [1, 2, 3, 4]
+# Why? append() adds one element to the end of a list.
+
+
+# DRILL 2
+
+b = {"name": "Ravi", "age": 20}
+result = b.get("city", "Not Found")
+
+print("\nDrill 2:", result)
+
+# Answer: Not Found
+# Why? The key "city" does not exist.
+# get() returns the default value when the key is missing.
+
+
+# DRILL 3
+
+c = {1, 2, 2, 3, 3, 3}
+
+print("\nDrill 3:", len(c))
+
+# Answer: 3
+# Why? A set stores only unique elements.
+# The values are 1, 2 and 3.
+
+
+# DRILL 4
+
+d = (10, 20, 30)
+
+print("\nDrill 4:", d[1])
+
+# Answer: 20
+# Why? Tuple indexing starts at 0.
+# Index 1 refers to the second element.
+
+
+# DRILL 5
+
+e = [5, 10, 15, 20]
+
+result = e[1:3]
+
+print("\nDrill 5:", result)
+
+# Answer: [10, 15]
+# Why? Slicing includes the starting index
+# but excludes the ending index.
+
+
+# ------------------------------------------
+# PART 4: FINAL SUMMARY
+# ------------------------------------------
+
+print("\n===== DAY 7 COMPLETED =====")
+print("List      : Ordered, changeable, duplicates allowed")
+print("Dictionary: Key-value pairs")
+print("Set       : Unique elements")
+print("Tuple     : Ordered, unchangeable")
+
+print("\nAll examples executed successfully!")
+
+---------------------------------------------------------------------------------------------------------------------------------
